@@ -1,0 +1,39 @@
+<div class="chat-app">
+
+  <!-- Header -->
+  <div class="chat-header">
+    <span>🤖 AI Chatbot</span>
+  </div>
+
+  <!-- Messages -->
+  <div class="chat-body" #chatBody>
+    <div
+      *ngFor="let msg of messages"
+      class="message"
+      [ngClass]="msg.role === 'You' ? 'user' : 'ai'"
+    >
+      <div class="bubble">
+        {{ msg.text }}
+      </div>
+    </div>
+
+    <!-- Typing indicator -->
+    <div *ngIf="isLoading" class="message ai">
+      <div class="bubble typing">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="chat-input">
+    <input
+      type="text"
+      [(ngModel)]="userMessage"
+      placeholder="Type a message..."
+      (keyup.enter)="sendMessage()"
+    />
+    <button (click)="sendMessage()">Send</button>
+  </div>
+
+</div>
